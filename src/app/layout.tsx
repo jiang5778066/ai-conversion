@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Analytics } from '@vercel/analytics/next';
 
 import "./globals.css";
 import { themeStorageKey } from "@/features/theme/theme";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           `}
         </Script>
         {children}
+        <Analytics />
       </body>
     </html>
   );
