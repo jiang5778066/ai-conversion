@@ -1,0 +1,16 @@
+"use client";
+
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import { readSupabasePublishableKey, readSupabaseUrl } from "./env";
+
+let browserClient: SupabaseClient | null = null;
+
+export function createSupabaseBrowserClient(): SupabaseClient {
+  if (!browserClient) {
+    browserClient = createBrowserClient(readSupabaseUrl(), readSupabasePublishableKey());
+  }
+
+  return browserClient;
+}
